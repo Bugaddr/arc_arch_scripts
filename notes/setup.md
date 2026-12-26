@@ -349,3 +349,14 @@ sudo cryptsetup luksChangeKey /dev/nvme0n1p5
 ```bash
 balooctl6 disable
 ```
+
+## Setup fan script ~/.local/bin/fan sudoers
+
+```bash
+sudo tee /etc/sudoers.d/zz-fan >/dev/null <<'EOF'
+bugaddr ALL=(root) NOPASSWD: /usr/bin/tee ^/sys/devices/platform/acer-wmi/hwmon/hwmon[0-9]+/pwm1_enable /sys/devices/platform/acer-wmi/hwmon/hwmon[0-9]+/pwm2_enable$
+EOF
+sudo chmod 440 /etc/sudoers.d/zz-fan
+sudo visudo -cf /etc/sudoers.d/zz-fan && sudo rm -f /etc/sudoers.d/fan
+sudo -k
+```
