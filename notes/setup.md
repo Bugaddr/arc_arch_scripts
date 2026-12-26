@@ -180,7 +180,7 @@ mkinitcpio -P
 ## NVIDIA GPU
 
 ```bash
-# NVIDIA suspend fix (Fixed in nvidia 610 driver with archlinux patches)
+# NVIDIA suspend fix (Fixed in nvidia 610 driver with archlinux patches, enabling nvidia-suspend,nvidia-hibernate,nvidia-resume no longer needed)
 # Ref: Bug: github.com/NVIDIA/open-gpu-kernel-modules/issues/1142
 #      Bug: gist.github.com/bmcbm/375f14eaa17f88756b4bdbbebbcfd029
 #      Fixed in: https://wiki.archlinux.org/title/NVIDIA/Tips_and_tricks#Preserve_video_memory_after_suspend
@@ -357,6 +357,6 @@ sudo tee /etc/sudoers.d/zz-fan >/dev/null <<'EOF'
 bugaddr ALL=(root) NOPASSWD: /usr/bin/tee ^/sys/devices/platform/acer-wmi/hwmon/hwmon[0-9]+/pwm1_enable /sys/devices/platform/acer-wmi/hwmon/hwmon[0-9]+/pwm2_enable$
 EOF
 sudo chmod 440 /etc/sudoers.d/zz-fan
-sudo visudo -cf /etc/sudoers.d/zz-fan && sudo rm -f /etc/sudoers.d/fan
+sudo visudo -cf /etc/sudoers.d/zz-fan
 sudo -k
 ```
