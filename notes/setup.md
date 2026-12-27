@@ -71,6 +71,13 @@ systemctl daemon-reload
 systemctl start systemd-zram-setup@zram0.service
 ```
 
+## Suspend fix for iwlwifi
+
+```bash
+echo 'options iwlmvm power_scheme=1' | sudo tee /etc/modprobe.d/iwlwifi.conf
+echo -e '[connection]\nwifi.powersave = 2' | sudo tee /etc/NetworkManager/conf.d/wifi-powersave.conf
+```
+
 ## Configure pacman
 
 ```bash
