@@ -52,9 +52,7 @@ if findmnt -n -o FSTYPE / | grep -q "btrfs"; then
 fi
 
 # Create and Activate
-dd if=/dev/zero of="$SWAP_FILE" bs=1G count=4 status=progress
-chmod 600 "$SWAP_FILE"
-mkswap "$SWAP_FILE"
+sudo mkswap -U clear --size 16G --file "$SWAP_FILE"
 swapon "$SWAP_FILE"
 
 # 5. Persistence
