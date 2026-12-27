@@ -40,8 +40,8 @@ vm.page-cluster = 0
 EOF
 
 # 4. Create Swapfile (Fallback)
-SWAP_SIZE=4G
-SWAP_FILE="/swapfile"
+SWAP_SIZE='16G'
+SWAP_FILE='/swapfile'
 
 # Handle Btrfs CoW specific requirements
 # (Critical: +C must be set on an empty file before writing data)
@@ -52,7 +52,7 @@ if findmnt -n -o FSTYPE / | grep -q "btrfs"; then
 fi
 
 # Create and Activate
-sudo mkswap -U clear --size 16G --file "$SWAP_FILE"
+sudo mkswap -U clear --size "$SWAP_SIZE" --file "$SWAP_FILE"
 swapon "$SWAP_FILE"
 
 # 5. Persistence
